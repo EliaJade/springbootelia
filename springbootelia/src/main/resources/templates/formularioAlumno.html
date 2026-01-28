@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<link rel="stylesheet" href="FormularioAlumnos.css">
+<head>
+<meta charset="UTF-8">
+<title>Registrar</title>
+</head>
+<body>
+<form th:action = "@{/registrarAlumno}" method = "post">
+
+	<p><span th:text = "${mensaje}" style="color: green;"> </span>  </p>
+	<p><span th:text = "${mensajeError}" style="color: red;"> </span>  </p>
+	
+	<h1>Registrar como alumno</h1>
+	<fieldset>
+	<legend>Rellenar los datos:</legend>
+		<p>
+		Nombre: <input id="Numero1" name ="nombre" type="text"><br><br>
+		Email: <input id="Numero2" name ="email" type="text">
+	
+		<p> Edad:
+		
+        <input type= "date" name = "fechaNacimiento" required="required">
+        
+        <p> Curso: 
+        <select name= "curso">
+        	<option value = "PELUQUERIA"> Peluqueria </option>
+        	<option value = "MAQUILLAJE"> Maquillaje </option>
+        	<option value = "FLORISTERIA"> Floristeria </option>
+        </select>
+        <br><br>
+  		<div class="button-container">
+			<input type="submit" value="Registrar">
+		</div>
+	</fieldset>
+</form>
+</body>
+</html>
