@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register a Horse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-card {
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .form-card h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.8rem;
+      color: #333;
+      text-align: center;
+    }
+
+    .form-card p {
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #4e4376;
+      box-shadow: 0 0 0 3px rgba(78, 67, 118, 0.15);
+    }
+
+    button {
+      margin-top: 1.8rem;
+      width: 100%;
+      padding: 0.9rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #4e4376, #2b5876);
+      color: white;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <form th:action = "@{/guardarCaballo}" method = "post" class="form-card">
+    <h1>Registra un caballo</h1>
+    <p>Que nombre tiene el caballo?</p>
+    
+	<p><span th:text = "${mensajeError}" style="color: red;"> </span>  </p>
+
+    <label for="horseName">Nombre de caballo</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      placeholder="e.g. Thunderbolt"
+      required
+    >
+
+    <button type="submit">Registrar</button>
+  </form>
+</body>
+</html>

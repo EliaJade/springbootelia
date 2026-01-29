@@ -18,11 +18,11 @@ public class CalculadoraController {
 	private final CalculadoraService2 service;
 	
 	
-	@GetMapping("/")
-	public String welcome() {
-		System.out.println("entered welcome method");
-		return "formularioAlumno";
-		}
+//	@GetMapping("/")
+//	public String welcome() {
+//		System.out.println("entered welcome method");
+//		return "formularioAlumno";
+//		}
 	
 	@PostMapping("/calculadoraCorregido")
 	public String calcula(Model model, HttpServletRequest req) {

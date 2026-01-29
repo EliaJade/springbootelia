@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ranking de la Carrera</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+      color: #333;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem;
+    }
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 480px;
+      padding: 2rem;
+    }
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .winner {
+      background: #4caf50;
+      color: white;
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .losers-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .losers-list li {
+      background: #f5f6fa;
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      transition: box-shadow 0.15s ease;
+    }
+    .losers-list li:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+    .horse-icon {
+      font-size: 1.3rem;
+      margin-right: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Ranking de la Carrera</h1>
+    <div class="winner" th:if="${ganador}">
+      <span class="horse-icon">🏆</span>
+      <span th:text="${ganador.name}">Nombre del Ganador</span>
+    </div>
+
+    <h2>Perdedores</h2>
+    <ul class="losers-list" th:if="${perdedores}">
+      <li th:each="caballo : ${perdedores}">
+        <span class="horse-icon">🐎</span>
+        <span th:text="${caballo.name}">Nombre del Perdedores</span>
+      </li>
+    </ul>
+
+    <p th:if="${perdedores == null or perdedores.isEmpty()}" style="text-align:center; color:#888;">
+      No hay caballos perdedores para mostrar.
+    </p>
+  </div>
+</body>
+</html>

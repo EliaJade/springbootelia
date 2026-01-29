@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registered Horses</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.8rem;
+      color: #333;
+      text-align: center;
+    }
+
+    .card p {
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .horse-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .horse-item {
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      background: #f5f6fa;
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      color: #333;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .horse-item:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .horse-icon {
+      font-size: 1.2rem;
+      margin-right: 0.75rem;
+    }
+
+    .actions {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .actions a {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.9rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      color: white;
+      background: linear-gradient(135deg, #4e4376, #2b5876);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .actions a:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Caballos Registrados</h1>
+    <p>Todos los caballos actualmente en la base de datos</p>
+
+    <ul class="horse-list" th:if="${caballos}">
+    <li th:each="caballo : ${caballos}" class="nombreCaballo">
+      <span class="horse-icon">🐎</span>
+      <span th:text="${caballo.name}">Nombre Caballo</span>
+    </li>
+  </ul>
+<!--       <li class="horse-item"> -->
+<!--         <span class="horse-icon">🐎</span>Midnight Star -->
+<!--       </li> -->
+<!--       <li class="horse-item"> -->
+<!--         <span class="horse-icon">🐎</span>Golden Wind -->
+<!--       </li> -->
+<!--       <li class="horse-item"> -->
+<!--         <span class="horse-icon">🐎</span>Silver Arrow -->
+<!--       </li> -->
+    </ul>
+
+    <!-- Uncomment this if there are no horses -->
+    <div class="empty"><span th:text = "${mensaje}"Aun no hay caballos registrados></span></div>
+    <div class="actions">
+      <a th:href="@{/registrarCaballo}">Registrar un Caballo</a>
+      <a href="race.html">Correr</a>
+    </div>
+  </div>
+</body>
+</html>
